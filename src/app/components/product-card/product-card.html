@@ -1,0 +1,42 @@
+<table class="tabla-productos">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @for (p of productos; track p.id) {
+
+        <tr>
+            <!-- Modo vista -->
+            @if (editId !== p.id) {
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.precio | currency:'USD' }}</td>
+            <td>{{ p.cantidad }}</td>
+
+            <td>
+                <button (click)="activarEdicion(p)">Editar</button>
+                <button class="eliminar" (click)="eliminarProducto(p.id)">Eliminar</button>
+            </td>
+            }
+
+            <!-- Modo edición -->
+            @if (editId === p.id) {
+            <td><input [(ngModel)]="tempNombre" /></td>
+            <td><input type="number" min="0" [(ngModel)]="tempPrecio" /></td>
+            <td><input type="number" min="1" [(ngModel)]="tempCantidad" /></td>
+
+            <td>
+                <button (click)="guardarCambios(p.id)">Guardar</button>
+                <button (click)="cancelar()">Cancelar</button>
+            </td>
+            }
+        </tr>
+
+        }
+    </tbody>
+</table>

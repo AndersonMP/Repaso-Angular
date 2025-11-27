@@ -1,0 +1,27 @@
+.inicio-container {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.inicio-container h2 {
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.inicio-container p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.inicio-container ul {
+  margin-top: 1.5rem;
+  padding-left: 2rem;
+}
+
+.inicio-container li {
+  margin-bottom: 0.5rem;
+  color: #555;
+}
+

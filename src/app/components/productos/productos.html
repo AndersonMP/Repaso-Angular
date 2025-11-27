@@ -1,0 +1,52 @@
+<!-- FORMULARIO PARA CREAR PRODUCTO -->
+@if (categoriaId && !producto) {
+<div class="form-crear">
+    <h3>Crear nuevo producto</h3>
+
+    <label>Nombre</label>
+    <input type="text" [(ngModel)]="nuevoNombre" />
+
+    <label>Precio</label>
+    <input type="number" min="0" [(ngModel)]="nuevoPrecio" />
+
+    <label>Cantidad</label>
+    <input type="number" min="1" [(ngModel)]="nuevaCantidad" />
+
+    <button (click)="crearProducto()">Crear Producto</button>
+</div>
+}
+
+<!-- SI HAY PRODUCTO SELECCIONADO → MOSTRAR TABLA Y ELIMINAR -->
+@if(producto) {
+
+<table class="tabla">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td>{{ producto.nombre }}</td>
+            <td>{{ producto.precio | currency:'USD' }}</td>
+            <td>{{ cantidad }}</td>
+            <td>{{ subTotal | currency:'USD' }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="resumen">
+    <p>Subtotal: <strong>{{ subTotal | currency:'USD' }}</strong></p>
+    <p>IVA (21%): <strong>{{ iva | currency:'USD' }}</strong></p>
+    <p>Total final: <strong>{{ totalFinal | currency:'USD' }}</strong></p>
+</div>
+
+<div class="acciones">
+    <button class="btn-eliminar" (click)="eliminarProducto()">Eliminar</button>
+</div>
+
+}
