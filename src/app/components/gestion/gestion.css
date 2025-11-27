@@ -7,31 +7,9 @@
   background-color: white;
   color: #333;
   outline: none;
-  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-  appearance: none; /* Oculta el estilo nativo (flecha incluida) */
-  background-image:
-    linear-gradient(45deg, transparent 50%, #555 50%),
-    linear-gradient(135deg, #555 50%, transparent 50%);
-  background-position:
-    calc(100% - 15px) calc(50% - 3px),
-    calc(100% - 10px) calc(50% + 3px);
-  background-size: 5px 5px, 5px 5px;
-  background-repeat: no-repeat;
 }
 
-/* Hover */
-.select-custom:hover {
-  border-color: #888;
-}
-
-/* Focus */
-.select-custom:focus {
-  border-color: #4a90e2;
-  box-shadow: 0 0 4px rgba(74, 144, 226, 0.3);
-}
-
-/* Disabled */
-.select-custom:disabled {
-  background-color: #eee;
-  cursor: not-allowed;
+.warning {
+  color: #d32f2f;
+  margin-top: 10px;
 }

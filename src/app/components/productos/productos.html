@@ -1,25 +1,23 @@
-<!-- FORMULARIO PARA CREAR PRODUCTO -->
 @if (categoriaId && !producto) {
-<div class="form-crear">
-    <h3>Crear nuevo producto</h3>
+<div [ngClass]="'form-crear'">
+    <h3 [ngClass]="'form-title'">Crear nuevo producto</h3>
 
-    <label>Nombre</label>
-    <input type="text" [(ngModel)]="nuevoNombre" />
+    <label [ngClass]="'label-form'">Nombre</label>
+    <input type="text" [(ngModel)]="nuevoNombre" [ngClass]="'input-form'" />
 
-    <label>Precio</label>
-    <input type="number" min="0" [(ngModel)]="nuevoPrecio" />
+    <label [ngClass]="'label-form'">Precio</label>
+    <input type="number" min="0" [(ngModel)]="nuevoPrecio" [ngClass]="'input-form'" />
 
-    <label>Cantidad</label>
-    <input type="number" min="1" [(ngModel)]="nuevaCantidad" />
+    <label [ngClass]="'label-form'">Cantidad</label>
+    <input type="number" min="1" [(ngModel)]="nuevaCantidad" [ngClass]="'input-form'" />
 
-    <button (click)="crearProducto()">Crear Producto</button>
+    <button (click)="crearProducto()" [ngClass]="'button-primary'">Crear Producto</button>
 </div>
 }
 
-<!-- SI HAY PRODUCTO SELECCIONADO → MOSTRAR TABLA Y ELIMINAR -->
 @if(producto) {
 
-<table class="tabla">
+<table [ngClass]="'tabla'">
     <thead>
         <tr>
             <th>Producto</th>
@@ -39,14 +37,14 @@
     </tbody>
 </table>
 
-<div class="resumen">
+<div [ngClass]="'resumen'">
     <p>Subtotal: <strong>{{ subTotal | currency:'USD' }}</strong></p>
     <p>IVA (21%): <strong>{{ iva | currency:'USD' }}</strong></p>
     <p>Total final: <strong>{{ totalFinal | currency:'USD' }}</strong></p>
 </div>
 
-<div class="acciones">
-    <button class="btn-eliminar" (click)="eliminarProducto()">Eliminar</button>
+<div [ngClass]="'acciones'">
+    <button (click)="eliminarProducto()" [ngClass]="'btn-eliminar'">Eliminar</button>
 </div>
 
 }

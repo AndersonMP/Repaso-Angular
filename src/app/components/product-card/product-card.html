@@ -1,4 +1,4 @@
-<table class="tabla-productos">
+<table [ngClass]="'tabla-productos'">
     <thead>
         <tr>
             <th>Nombre</th>
@@ -12,27 +12,25 @@
         @for (p of productos; track p.id) {
 
         <tr>
-            <!-- Modo vista -->
             @if (editId !== p.id) {
             <td>{{ p.nombre }}</td>
             <td>{{ p.precio | currency:'USD' }}</td>
             <td>{{ p.cantidad }}</td>
 
             <td>
-                <button (click)="activarEdicion(p)">Editar</button>
-                <button class="eliminar" (click)="eliminarProducto(p.id)">Eliminar</button>
+                <button (click)="activarEdicion(p)" [ngClass]="'button-edit'">Editar</button>
+                <button (click)="eliminarProducto(p.id)" [ngClass]="'button-eliminar'">Eliminar</button>
             </td>
             }
 
-            <!-- Modo edición -->
             @if (editId === p.id) {
-            <td><input [(ngModel)]="tempNombre" /></td>
-            <td><input type="number" min="0" [(ngModel)]="tempPrecio" /></td>
-            <td><input type="number" min="1" [(ngModel)]="tempCantidad" /></td>
+            <td><input [(ngModel)]="tempNombre" [ngClass]="'input-edit'" /></td>
+            <td><input type="number" min="0" [(ngModel)]="tempPrecio" [ngClass]="'input-edit'" /></td>
+            <td><input type="number" min="1" [(ngModel)]="tempCantidad" [ngClass]="'input-edit'" /></td>
 
             <td>
-                <button (click)="guardarCambios(p.id)">Guardar</button>
-                <button (click)="cancelar()">Cancelar</button>
+                <button (click)="guardarCambios(p.id)" [ngClass]="'button-edit'">Guardar</button>
+                <button (click)="cancelar()" [ngClass]="'button-cancel'">Cancelar</button>
             </td>
             }
         </tr>

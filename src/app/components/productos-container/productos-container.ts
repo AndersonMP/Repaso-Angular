@@ -1,40 +1,39 @@
-import { Component } from '@angular/core';
+import { Component, effect } from '@angular/core';
 import { ProductCard } from '../product-card/product-card';
 import { Producto } from '../../../models/Producto';
+import { DatosService } from '../../services/datos.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-productos-container',
-  imports: [ProductCard],
+  imports: [ProductCard, CommonModule],
   templateUrl: './productos-container.html',
   styleUrl: './productos-container.css',
 })
 export class ProductosContainer {
   productos: Producto[] = [];
 
+  constructor(private datosService: DatosService) {
+    // Sincronizar productos del servicio usando effect
+    effect(() => {
+      // Leer el signal directamente para que el effect se active cuando cambie
+      this.productos = this.datosService.productos();
+    });
+  }
+
   ngOnInit() {
-    // Inicializar con algunos productos de ejemplo
-    this.productos = [
-      new Producto(1, 'Laptop', 1, 5, 500),
-      new Producto(2, 'Celular', 1, 5, 150),
-      new Producto(3, 'Cámara', 1, 5, 125.5),
-      new Producto(4, 'Cocina', 2, 3, 200),
-      new Producto(5, 'Armario', 2, 2, 75),
-      new Producto(6, 'Mesa', 2, 6, 50),
-      new Producto(7, 'Camiseta', 3, 10, 15),
-      new Producto(8, 'Pantalón', 3, 7, 35),
-      new Producto(9, 'Abrigo', 3, 3, 40),
-    ];
+    // Cargar productos del servicio compartido
+    this.productos = this.datosService.obtenerProductos();
   }
 
   handleEditar(producto: Producto) {
-    const index = this.productos.findIndex(p => p.id === producto.id);
-    if (index !== -1) {
-      this.productos[index] = producto;
-    }
+    this.datosService.actualizarProducto(producto);
+    // El effect actualizará automáticamente this.productos
   }
 
   handleEliminar(id: number) {
-    this.productos = this.productos.filter(p => p.id !== id);
+    this.datosService.eliminarProducto(id);
+    // El effect actualizará automáticamente this.productos
   }
 }
 

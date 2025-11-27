@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, effect } from '@angular/core';
 import { Categoria } from '../../../models/Categoria';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Producto } from '../../../models/Producto';
 import { Productos } from '../productos/productos';
 import { AdvertenciaCantidadPipe } from '../../../pipes/advertencia-cantidad.pipe';
+import { DatosService } from '../../services/datos.service';
 
 @Component({
   selector: 'app-gestion',
@@ -21,24 +22,19 @@ export class Gestion {
   cantidadSeleccionada: number = 1;
   itemsTabla: { producto: Producto; cantidad: number }[] = [];
 
-  ngOnInit() {
-    this.categorias = [
-      new Categoria(1, 'Tecnología'),
-      new Categoria(2, 'Hogar'),
-      new Categoria(3, 'Ropa'),
-    ];
+  constructor(private datosService: DatosService) {
+    // Sincronizar datos del servicio usando effect
+    effect(() => {
+      // Leer los signals directamente para que el effect se active cuando cambien
+      this.categorias = this.datosService.categorias();
+      this.productos = this.datosService.productos();
+    });
+  }
 
-    this.productos = [
-      new Producto(1, 'Laptop', 1, 5, 500),
-      new Producto(2, 'Celular', 1, 5, 150),
-      new Producto(3, 'Cámara', 1, 5, 125.5),
-      new Producto(4, 'Cocina', 2, 3, 200),
-      new Producto(5, 'Armario', 2, 2, 75),
-      new Producto(6, 'Mesa', 2, 6, 50),
-      new Producto(7, 'Camiseta', 3, 10, 15),
-      new Producto(8, 'Pantalón', 3, 7, 35),
-      new Producto(9, 'Abrigo', 3, 3, 40),
-    ]
+  ngOnInit() {
+    // Cargar datos iniciales del servicio
+    this.categorias = this.datosService.obtenerCategorias();
+    this.productos = this.datosService.obtenerProductos();
   }
 
   ngDoCheck() {
@@ -72,13 +68,15 @@ export class Gestion {
   }
 
   handleCrear(nuevo: Producto) {
-    this.productos.push(nuevo);
+    this.datosService.agregarProducto(nuevo);
     this.productoSeleccionado = nuevo.id;
+    // El effect actualizará automáticamente this.productos
   }
 
   handleEliminar(id: number) {
-    this.productos = this.productos.filter(p => p.id !== id);
+    this.datosService.eliminarProducto(id);
     this.itemsTabla = this.itemsTabla.filter(i => i.producto.id !== id);
+    // El effect actualizará automáticamente this.productos
   }
 
 
